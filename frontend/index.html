@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYERCiP - Intelligent Layer Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Left Panel: Chat / Prompt Interface -->
+        <div class="chat-panel glass-panel">
+            <header>
+                <div class="logo">
+                    <img src="logo.png" alt="LYERCHiP Logo" class="logo-img">
+                    <span class="tagline">Layer Intelligence</span>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot" id="status-dot"></span>
+                    <span id="status-text">Connecting...</span>
+                </div>
+            </header>
+
+            <main id="chat-window">
+                <div class="chat-message bot">
+                    <div class="avatar bot-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                    </div>
+                    <div class="message-bubble">
+                        Welcome to <strong>LYERCHiP</strong>. I manage your AutoCAD layers instantly.<br><br>
+                        Try commands like:<br>
+                        <code>set SLAB-EDGE to red</code><br>
+                        <code>make all rebar layers cyan</code><br>
+                        <code>list all layers</code><br>
+                        <code>create layer FOOTING-REBAR color green</code>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <form id="chat-form">
+                    <input type="text" id="user-input" placeholder="Type a layer command..." autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </div>
+
+        <!-- Right Panel: Live Layer View -->
+        <div class="layer-panel glass-panel">
+            <div class="panel-header">
+                <h2>Live Layers</h2>
+                <button class="refresh-btn" id="refresh-layers" title="Refresh layers">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="layer-search">
+                <input type="text" id="layer-search" placeholder="Search layers...">
+            </div>
+            <div class="quick-actions">
+                <button class="qa-btn primary" onclick="sendCommand('apply structural standards')">Standards</button>
+                <button class="qa-btn" onclick="sendCommand('turn on all layers')">Show All</button>
+                <button class="qa-btn" onclick="sendCommand('thaw all layers')">Thaw All</button>
+                <button class="qa-btn" onclick="sendCommand('purge layers')">Purge</button>
+            </div>
+            <div class="layer-list" id="layer-list">
+                <div class="layer-placeholder">Click refresh to load layers</div>
+            </div>
+            <div class="layer-stats" id="layer-stats"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
